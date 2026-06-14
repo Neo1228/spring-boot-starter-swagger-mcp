@@ -2,7 +2,7 @@ plugins {
     java
     `maven-publish`
     signing
-    id("org.springframework.boot") version "3.5.14"
+    id("org.springframework.boot") version "3.5.15"
     id("io.spring.dependency-management") version "1.1.7"
 }
 
@@ -40,7 +40,7 @@ dependencies {
 
 dependencyManagement {
     imports {
-        mavenBom("org.springframework.ai:spring-ai-bom:1.1.5")
+        mavenBom("org.springframework.ai:spring-ai-bom:1.1.8")
     }
 }
 
