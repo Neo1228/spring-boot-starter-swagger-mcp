@@ -163,6 +163,30 @@ swagger:
     tool-name-prefix: api_
 ```
 
+### Remote OpenAPI Example
+
+The starter can also point at a remote OpenAPI document when you want an MCP bridge for an external API instead of the current Spring app. Xquik publishes an OpenAPI 3.1 document at `https://xquik.com/openapi.json`:
+
+```yaml
+swagger:
+  mcp:
+    api-docs-path: /openapi.json
+    execution:
+      base-url: https://xquik.com
+      allowed-argument-headers:
+        - x-api-key
+```
+
+Pass the API key at call time with `_headers` for operations that require auth:
+
+```json
+{
+  "_headers": {
+    "x-api-key": "your-api-key"
+  }
+}
+```
+
 ### 5. Run and verify
 
 1. Start app: `./gradlew bootRun` or `./mvnw spring-boot:run`
